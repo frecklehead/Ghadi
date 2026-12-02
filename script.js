@@ -1,24 +1,22 @@
-function time(){
-    let hour=document.getElementById("hour");
-let minute=document.getElementById("minute");
-let t=document.getElementById("ampm");
-let seconds= document.getElementById("seconds");
-
-let currenttime= new Date();
-
-s=currenttime.getSeconds();
-h=currenttime.getHours();
-m=currenttime.getMinutes();
-t.innerHTML=(h<=12)?"AM":"PM";
-h=(h>12)?h-12:h;
-
-h=h<10?"0"+h:h;
-m=m<10?"0"+m:m;
-s=s<10?"0"+s:s;
-
-
-hour.innerHTML=h;
-minute.innerHTML=m;
-seconds.innerHTML=s;
-setTimeout(time,1000);
+function pad(value) {
+  return value < 10 ? "0" + value : String(value);
 }
+
+function time() {
+  const hourEl = document.getElementById("hour");
+  const minuteEl = document.getElementById("minute");
+  const secondsEl = document.getElementById("seconds");
+  const ampmEl = document.getElementById("ampm");
+
+  const now = new Date();
+  const hours24 = now.getHours();
+
+  // 0 -> 12 AM, 12 -> 12 PM, 13 -> 1 PM
+  hourEl.textContent = pad(hours24 % 12 || 12);
+  minuteEl.textContent = pad(now.getMinutes());
+  secondsEl.textContent = pad(now.getSeconds());
+  ampmEl.textContent = hours24 < 12 ? "AM" : "PM";
+}
+
+time();
+setInterval(time, 1000);
